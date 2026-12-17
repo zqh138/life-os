@@ -1,0 +1,102 @@
+{
+  "regions": [
+    {
+      "id": "workspace-frames",
+      "kind": "chrome",
+      "container": true,
+      "note": "Two outlined white workspace panel frames containing the named material and analysis controls",
+      "grid": "B1:J9",
+      "snap": false
+    },
+    {
+      "id": "record-header",
+      "kind": "chrome",
+      "grid": "B0:J1",
+      "container": true,
+      "note": "Record heading and full metadata strip above the two workspaces",
+      "snap": false
+    },
+    {
+      "id": "sidebar",
+      "kind": "chrome",
+      "note": "Existing application navigation sidebar",
+      "grid": "A0:B9",
+      "snap": false
+    },
+    {
+      "id": "toolbar",
+      "kind": "chrome",
+      "note": "Breadcrumb with backup and new record controls",
+      "grid": "B0:J0",
+      "snap": false
+    },
+    {
+      "id": "heading",
+      "kind": "text",
+      "note": "Record title: 四级听力复盘",
+      "grid": "B0:D1"
+    },
+    {
+      "id": "metadata",
+      "kind": "text",
+      "note": "Record date, project and user description metadata",
+      "grid": "B1:I1"
+    },
+    {
+      "id": "material-tabs",
+      "kind": "control",
+      "note": "Material heading, add files and attachment selection",
+      "grid": "B1:F3"
+    },
+    {
+      "id": "preview",
+      "kind": "control",
+      "container": true,
+      "codeDrawn": true,
+      "note": "Live PDF page renderer with selectable source text and page controls",
+      "grid": "B3:F8"
+    },
+    {
+      "id": "extraction",
+      "kind": "control",
+      "note": "Extracted source text and correction controls",
+      "grid": "B8:F9"
+    },
+    {
+      "id": "analysis-title",
+      "kind": "control",
+      "note": "Analysis heading with reference scope and web controls",
+      "grid": "F1:J2"
+    },
+    {
+      "id": "finding",
+      "kind": "control",
+      "note": "Evidence-backed inference and citation controls",
+      "grid": "F2:J4"
+    },
+    {
+      "id": "evidence",
+      "kind": "control",
+      "note": "Source quotations and interactive audio controls",
+      "grid": "F4:J7"
+    },
+    {
+      "id": "questions",
+      "kind": "control",
+      "note": "Uncertainty question and user supplement control",
+      "grid": "F7:J7"
+    },
+    {
+      "id": "next",
+      "kind": "control",
+      "note": "Small actionable experimental next step",
+      "grid": "F8:J9"
+    },
+    {
+      "id": "footer",
+      "kind": "control",
+      "note": "Update analysis and Markdown export controls",
+      "grid": "H9:J9"
+    }
+  ]
+}

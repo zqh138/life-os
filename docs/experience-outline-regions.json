@@ -1,0 +1,22 @@
+{
+  "regions": [
+    {"id":"sidebar","kind":"chrome","box":{"x":0,"y":0,"w":0.147,"h":1},"note":"Existing app navigation rail"},
+    {"id":"toolbar","kind":"control","box":{"x":0.148,"y":0,"w":0.852,"h":0.052},"note":"Breadcrumb and working update/export controls"},
+    {"id":"heading","kind":"text","box":{"x":0.164,"y":0.064,"w":0.5,"h":0.035},"note":"Experience record title 英语听力精读：学生讨论"},
+    {"id":"metadata","kind":"text","box":{"x":0.164,"y":0.112,"w":0.536,"h":0.025},"note":"Date, linked project, record note"},
+    {"id":"attachments","kind":"control","box":{"x":0.164,"y":0.146,"w":0.536,"h":0.098},"note":"Compact selectable real material files"},
+    {"id":"overview","kind":"control","box":{"x":0.185,"y":0.29,"w":0.514,"h":0.105},"note":"Expandable overview with one restrained tinted summary"},
+    {"id":"facts-title","kind":"control","box":{"x":0.164,"y":0.414,"w":0.536,"h":0.03},"note":"Expandable material facts heading"},
+    {"id":"fact-one","kind":"control","box":{"x":0.206,"y":0.451,"w":0.494,"h":0.132},"note":"Indented finding, citation and quote controls"},
+    {"id":"fact-two","kind":"control","box":{"x":0.206,"y":0.593,"w":0.494,"h":0.12},"note":"Indented finding with short evidence controls"},
+    {"id":"hypotheses","kind":"control","box":{"x":0.164,"y":0.725,"w":0.536,"h":0.035},"note":"Expandable hypotheses and alternative explanations"},
+    {"id":"evidence","kind":"control","box":{"x":0.164,"y":0.765,"w":0.536,"h":0.055},"note":"Expandable related evidence"},
+    {"id":"next-steps","kind":"control","box":{"x":0.164,"y":0.829,"w":0.536,"h":0.155},"note":"Next actions and correction form"},
+    {"id":"source-header","kind":"control","box":{"x":0.725,"y":0.079,"w":0.253,"h":0.079},"note":"Current reference header and file selector"},
+    {"id":"source-preview","kind":"control","box":{"x":0.725,"y":0.168,"w":0.253,"h":0.276},"codeDrawn":true,"note":"Live runtime PDF page canvas and selectable text, not an illustration"},
+    {"id":"source-quote","kind":"control","box":{"x":0.725,"y":0.453,"w":0.253,"h":0.052},"note":"Selected source quotation"},
+    {"id":"source-info","kind":"control","box":{"x":0.725,"y":0.523,"w":0.253,"h":0.172},"note":"Expandable true filename and material metadata"},
+    {"id":"source-audio","kind":"control","box":{"x":0.725,"y":0.724,"w":0.253,"h":0.16},"note":"Related original audio controls using real duration"},
+    {"id":"source-text","kind":"control","box":{"x":0.725,"y":0.896,"w":0.253,"h":0.081},"note":"Extracted transcript and correction entry"}
+  ]
+}

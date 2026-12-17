@@ -1,0 +1,85 @@
+.main.main-flashcards { width: 100%; max-width: none; padding: 0; }
+.flash-gallery { max-width: 1600px; min-height: 100svh; margin: 0 auto; padding: 24px clamp(20px, 3.5vw, 56px) 32px; }
+.flash-topbar, .flash-breadcrumb, .flash-back, .flash-disclaimer { display: flex; align-items: center; }
+.flash-topbar { justify-content: space-between; gap: 20px; }
+.flash-breadcrumb { gap: 16px; color: var(--text-2); font-size: 14px; }
+.flash-wordmark { color: var(--brand-text); font-size: 20px; font-weight: 750; margin-right: 4px; }
+.flash-breadcrumb button { border: 0; padding: 8px 0; background: transparent; color: inherit; cursor: pointer; }
+.flash-breadcrumb button:hover { color: var(--brand-text); }
+.flash-back { gap: 12px; min-height: 44px; padding: 0 22px; border: 1px solid var(--border); border-radius: 24px; color: var(--brand-text); background: var(--surface); cursor: pointer; }
+.flash-back:hover { background: var(--brand-soft); }
+.flash-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 38px; }
+.flash-heading h1 { margin: 0; font-size: clamp(36px, 4.1vw, 58px); line-height: 1.2; letter-spacing: -.03em; }
+.flash-heading p { margin: 8px 0 0; font-size: 20px; color: var(--text-2); }
+.flash-heading .flash-disclaimer { gap: 8px; font-size: 13px; margin-bottom: 12px; }
+.flash-carousel { position: relative; isolation: isolate; margin-top: -28px; touch-action: pan-y; }
+.flash-card-stage { position: relative; height: clamp(340px, 34vw, 520px); perspective: 1500px; }
+.flash-art { position: absolute; top: 50%; left: 50%; width: 23%; max-width: 330px; aspect-ratio: 2 / 3; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; transform: translate(-50%, -50%) translateX(calc(var(--shift) * 100%)) scale(calc(1 - var(--distance) * .19)) rotateY(calc(var(--angle) * 1deg)); transition: transform 420ms cubic-bezier(.16, 1, .3, 1); box-shadow: 0 16px 24px -18px rgba(32,33,48,.38); }
+.flash-art[hidden] { display: none; }
+.flash-art:hover { box-shadow: 0 18px 28px -16px rgba(32,33,48,.4); }
+.flash-art-crop { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 12px; }
+/* 原定妆照 1080×1500；仅裁去卡面外的统一画布留边，保留完整边框。 */
+.flash-art img { position: absolute; width: 128.57143%; height: 119.04762%; max-width: none; left: -14.28571%; top: -9.52381%; user-select: none; pointer-events: none; }
+.flash-art-error { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 16px; background: var(--surface-2); color: var(--text); font-size: 24px; }
+.flash-art-error small { margin-top: 12px; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+.flash-arrow { position: absolute; z-index: 8; top: 55%; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; color: var(--brand-text); background: var(--surface); cursor: pointer; }
+.flash-arrow:hover { background: var(--brand-soft); }
+.flash-prev { left: -16px; }.flash-next { right: -16px; }
+.flash-details { text-align: center; margin-top: 10px; }
+.flash-page-count { color: var(--brand-text); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.flash-page-count span { color: var(--text-2); font-weight: 400; }
+.flash-details h2 { margin: 24px 0 10px; font-family: 'Songti SC', 'Noto Serif CJK SC', serif; font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 1.3; }
+.flash-tagline { margin: 0; font-size: 18px; color: var(--text-2); }
+.flash-personality { max-width: 610px; margin: 16px auto 24px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 14px; line-height: 1.8; }
+.flash-open { display: inline-flex; justify-content: center; align-items: center; gap: 22px; min-height: 48px; min-width: 250px; padding: 10px 24px; border: 0; border-radius: 28px; background: var(--brand); color: var(--surface); font-size: 16px; cursor: pointer; }
+.flash-open:hover { background: var(--brand-strong); }
+.flash-index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: 28px; }
+.flash-index button { position: relative; min-height: 46px; padding: 8px 4px 14px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; font-size: 14px; }
+.flash-index button:hover, .flash-index button[aria-current] { color: var(--brand-text); }
+.flash-index button[aria-current] { font-weight: 700; }
+.flash-index button[aria-current]::after { content: ''; position: absolute; bottom: 3px; height: 3px; width: 32px; left: calc(50% - 16px); background: var(--brand); border-radius: 2px; }
+.flash-dialog { width: min(1180px, calc(100vw - 40px)); max-width: none; max-height: calc(100svh - 32px); padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); }
+.flash-dialog::backdrop { background: rgba(16,17,30,.6); }
+.flash-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 20px; }
+.flash-dialog-head h2 { margin: 0; font-size: 18px; }
+.flash-close { display: grid; place-items: center; height: 44px; width: 44px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.flash-viewer { position: relative; height: min(74svh, 760px); background: var(--surface-2); }
+.flash-viewer iframe { width: 100%; height: 100%; border: 0; }
+.flash-viewer-status { position: absolute; z-index: 1; left: 20px; top: 8px; padding: 10px 16px; background: var(--surface); border-radius: 12px; color: var(--text-2); }
+.flash-viewer-error { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: 16px; background: var(--surface); padding: 24px; }
+.flash-viewer-error p { width: 100%; text-align: center; line-height: 1.8; }
+.flash-dialog-foot { margin: 0; padding: 14px 20px; font-size: 12px; color: var(--text-2); line-height: 1.6; }
+@media (max-width: 850px) {
+  .flash-heading { margin-top: 30px; }
+  .flash-heading .flash-disclaimer { font-size: 12px; max-width: 180px; line-height: 1.6; }
+  .flash-carousel { margin-top: 24px; }
+  .flash-card-stage { height: 390px; }
+  .flash-art { width: 32%; transform: translate(-50%, -50%) translateX(calc(var(--offset) * 80%)) scale(calc(1 - var(--distance) * .2)) rotateY(calc(var(--angle) * 1deg)); }
+  .flash-art:not(.is-selected) { filter: brightness(.9); }
+  .flash-art[data-distance="2"] { display: none; }
+  .flash-index { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 6px; }
+}
+@media (max-width: 520px) {
+  .flash-gallery { padding: 18px 18px 28px; overflow: clip; }
+  .flash-topbar { flex-wrap: wrap; gap: 12px; }
+  .flash-breadcrumb { font-size: 12px; gap: 9px; }
+  .flash-wordmark { font-size: 17px; }
+  .flash-back { min-height: 42px; padding: 0 14px; font-size: 12px; }
+  .flash-heading { display: block; margin-top: 28px; }
+  .flash-heading h1 { font-size: 38px; }.flash-heading p { font-size: 16px; }
+  .flash-heading .flash-disclaimer { max-width: none; margin-top: 14px; }
+  .flash-carousel { margin: 20px -18px 0; }
+  .flash-card-stage { height: 340px; }
+  .flash-art { width: 54%; transform: translate(-50%, -50%) translateX(calc(var(--offset) * 70%)) scale(calc(1 - var(--distance) * .2)) rotateY(calc(var(--angle) * 1deg)); }
+  .flash-arrow { top: auto; bottom: -38px; height: 44px; width: 44px; border: 1px solid var(--border); }
+  .flash-prev { left: 28px; }.flash-next { right: 28px; }
+  .flash-details { margin-top: 22px; }
+  .flash-details h2 { margin-top: 28px; font-size: 27px; }.flash-tagline { font-size: 16px; }
+  .flash-personality { margin-top: 16px; margin-bottom: 20px; font-size: 13px; }
+  .flash-open { width: 100%; }
+  .flash-index { margin-top: 22px; }
+  .flash-dialog { width: calc(100vw - 16px); max-height: calc(100svh - 16px); }
+  .flash-dialog-head { padding: 8px 12px; }.flash-dialog-head h2 { font-size: 16px; }
+  .flash-viewer { height: 72svh; }.flash-dialog-foot { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .flash-art { transition: none; } }

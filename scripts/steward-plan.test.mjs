@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { addDays,todayDay } from '../src/lib/project-plan.ts';
+
+test('管家与现有计划共用SQLite：草稿不启用，幂等之外仍保护用户手改、依赖和实际结果',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'life-os-steward-plan-'));
+  process.env.LIFE_OS_DB_PATH=join(root,'test.db');
+  const d=await import('../server/db.ts');const plans=await import('../server/plans.ts');
+  t.after(()=>{d.db.close();rmSync(root,{recursive:true,force:true});});
+  const id=d.insertProject({title:'四级训练',objective:'通过',dueAt:null});
+  const start=todayDay(),profile={goal:'四级通过',baseline:'听力正确率60%',startDay:start,deadline:addDays(start,10),globalMinutes:120,projectMinutes:90,weekdays:[0,1,2,3,4,5,6]};
+  const task={key:'listen',title:'比较听力练习',stage:'训练',minutes:30,weight:70,why:'检验听力',steps:'先听一遍',criterion:'记录正确率',dependencies:[],resources:[],status:'todo',protected:false,source:'ai',slots:[]};
+  let draft=plans.manualDraft(id,profile);draft=plans.previewPlan(id,profile,[task],draft.fingerprint);plans.activatePlan(id,draft.token,true);
+  const a=d.allActions().find(a=>a.projectId===id),base=plans.stewardPlanAdapter.read(id);
+  assert.equal(base.tasks[0].protected,false);
+  const preview=plans.stewardPlanAdapter.preview(id,base,base.tasks.map(t=>({...t,steps:'先分类，再听写',minutes:25,source:'manual'})));
+  assert.equal(d.allActions().find(item=>item.id===a.id)?.notes,'先听一遍');
+  assert.equal(plans.plannerState().plans[0].revision,1);assert.equal(preview.tasks[0].minutes,25);
+  assert.equal(plans.stewardPlanAdapter.read(id).tasks[0].protected,true,'用户已确认的手动草稿须保留');
+  assert.throws(()=>plans.stewardPlanAdapter.preview(id,base,base.tasks),/草稿被修改/);
+  plans.activatePlan(id,preview.token,true);assert.equal(d.allActions()[0].notes,'先分类，再听写');
+  plans.recordPlanResult(a.id,24,'10题对7题',true,70);
+  const after=plans.stewardPlanAdapter.read(id);assert.equal(after.tasks[0].status,'done');assert.equal(after.tasks[0].protected,true);
+  assert.throws(()=>plans.stewardPlanAdapter.preview(id,after,after.tasks.map(t=>({...t,steps:'非法覆盖'}))),/必须保留/);
+  assert.match(plans.plannerState().metas[0].feedback.result,/10题对7题/);
+  const add=plans.stewardPlanAdapter.preview(id,after,[...after.tasks,{...task,key:'followup',title:'补充比较练习',steps:'复测10题',minutes:20,source:'manual'}]);
+  assert.equal(d.allActions().length,1,'补充任务只在草稿，不提前写行动');
+  assert.equal(add.tasks.length,2);assert.deepEqual(add.conflicts,[]);
+});

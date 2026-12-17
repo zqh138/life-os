@@ -1,0 +1,8 @@
+.zodiac-gallery-entry { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.zodiac-gallery-entry .card-title { margin-bottom: 7px; }
+.zodiac-gallery-entry p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.7; }
+.zodiac-gallery-entry .btn { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .zodiac-gallery-entry { align-items: stretch; flex-direction: column; gap: 16px; }
+  .zodiac-gallery-entry .btn { align-self: flex-start; }
+}

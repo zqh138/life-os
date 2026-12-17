@@ -1,0 +1,116 @@
+.mood-page { --mood-muted: var(--text-2); }
+.mood-page button { touch-action: manipulation; }
+.mood-page :is(button, summary, textarea):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.mood-page textarea { caret-color: var(--brand); }
+.mood-page ::selection { background: var(--brand); color: var(--surface); }
+.mood-page :is(small, .mood-page-date, .mood-range, .mood-week-date, .mood-week-label, .mood-week-energy) { color: var(--mood-muted); }
+.mood-companion { display: grid; grid-template-columns: minmax(230px, .78fr) minmax(0, 1.8fr); background: var(--surface); border-radius: 16px; margin-bottom: 22px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.companion-stage { padding: 26px 24px 22px; background: color-mix(in srgb, var(--brand) 9%, var(--surface)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.companion-stage h2 { font-size: 21px; margin: 0; letter-spacing: -.02em; }
+.companion-stage > p:first-of-type { margin: 8px 0 0; color: var(--brand-text); font-size: 13px; }
+.companion-character { width: min(100%, 250px); aspect-ratio: 1; padding: 0; background: transparent; border: none; cursor: pointer; border-radius: 16px; flex: none; }
+.companion-sprite { display: block; width: 100%; height: 100%; background: url('/mood/companion-atlas.png') no-repeat; background-size: 300% 200%; animation: companion-breathe 4s cubic-bezier(.16,1,.3,1) infinite; transform-origin: 50% 85%; }
+.companion-sprite.pose-1 { background-position: 0% 0%; }
+.companion-sprite.pose-2 { background-position: 50% 0%; }
+.companion-sprite.pose-3 { background-position: 100% 0%; }
+.companion-sprite.pose-4 { background-position: 0% 100%; }
+.companion-sprite.pose-5 { background-position: 50% 100%; }
+.companion-sprite.pose-6 { background-position: 100% 100%; }
+.energy-1 .companion-sprite { animation-duration: 7s; transform: rotate(-5deg); }
+.energy-2 .companion-sprite { animation-duration: 6s; }
+.energy-4 .companion-sprite { animation-duration: 3s; }
+.energy-5 .companion-sprite { animation-duration: 2.5s; }
+.companion-character:hover .companion-sprite { filter: brightness(1.04); }
+@keyframes companion-breathe { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: 0 -6px; scale: 1.025; } }
+.companion-hello { font-size: 13px; line-height: 1.7; margin: 0; color: var(--text-2); max-width: 28ch; min-height: 44px; }
+.companion-growth { margin-top: 15px; font-size: 12px; color: var(--brand-text); }
+.companion-growth p { line-height: 1.6; color: var(--text-2); }
+.mood-page summary { cursor: pointer; line-height: 1.6; }
+.companion-conversation { padding: 27px 30px; min-width: 0; }
+.companion-conversation-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.companion-conversation-head h3 { display: flex; align-items: center; gap: 8px; font-size: 19px; margin: 0; }
+.companion-conversation-head > span { color: var(--text-2); font-size: 12px; white-space: nowrap; }
+.companion-input { display: flex; flex-direction: column; gap: 10px; color: var(--text-2); font-size: 13px; }
+.companion-input textarea { width: 100%; background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; line-height: 1.7; padding: 15px 17px; border: 1px solid var(--border-strong); border-radius: 12px; resize: vertical; min-height: 112px; }
+.companion-input textarea::placeholder { color: var(--text-2); }
+.companion-input small { text-align: right; font-variant-numeric: tabular-nums; font-size: 11px; }
+.companion-privacy { font-size: 12px; color: var(--text-2); margin: 12px 0 18px; }
+.companion-privacy summary { display: flex; align-items: center; gap: 6px; color: var(--brand-text); }
+.companion-privacy p { line-height: 1.65; }
+.companion-privacy pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow-y: auto; background: var(--surface-2); padding: 12px; border-radius: 8px; }
+.companion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.companion-actions .btn, .mood-connection .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; }
+.companion-history { font-size: 12px; margin-bottom: 16px; color: var(--text-2); }
+.companion-history > div { max-height: 200px; overflow-y: auto; }
+.companion-history p { white-space: pre-wrap; line-height: 1.7; }
+.companion-result { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.75; }
+.companion-result p { margin: 9px 0; max-width: 75ch; overflow-wrap: anywhere; }
+.companion-result .companion-reply { color: var(--text); font-size: 15px; white-space: pre-wrap; }
+.companion-result-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px; }
+.companion-result-heading strong { color: var(--brand-text); font-size: 17px; }
+.companion-result-heading > span { color: var(--text-2); font-size: 11px; }
+.companion-result details { color: var(--text-2); }
+.companion-warning, .companion-stale { font-size: 12px; color: var(--text-2); }
+.companion-stale { color: var(--danger); }
+.mood-page .mood-overview { grid-template-columns: minmax(280px, .8fr) minmax(0, 1.6fr); align-items: start; gap: 22px; }
+.mood-page .mood-card { box-shadow: none; }
+.mood-page .mood-current-face { display: none; }
+.mood-page .mood-current-label { margin: 14px 0 0; text-align: left; font-size: 18px; }
+.mood-current-label small { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 400; }
+.mood-page .mood-ai-entry { margin-top: 13px; padding: 12px; background: transparent; border: 0; border-radius: 0; }
+.mood-page .mood-ai-trigger { min-height: 38px; }
+.mood-page .mood-note-quote { display: none; }
+.mood-page .mood-picker { justify-content: space-between; gap: 10px; }
+.mood-page .mood-picker button { width: 44px; height: 44px; }
+.mood-page .mood-picker .mood-face { width: 35px; height: 35px; }
+.mood-page .mood-picker button.mood-tone-1, .mood-page .mood-week-day.mood-tone-1 { color: var(--danger); }
+.mood-page .mood-picker button.mood-tone-2, .mood-page .mood-week-day.mood-tone-2 { color: var(--warn); }
+.mood-page .mood-picker button.mood-tone-3, .mood-page .mood-week-day.mood-tone-3 { color: var(--text-2); }
+.mood-page .mood-picker button.mood-tone-4, .mood-page .mood-week-day.mood-tone-4 { color: var(--blue); }
+.mood-page .mood-picker button.mood-tone-5, .mood-page .mood-week-day.mood-tone-5 { color: var(--brand); }
+.mood-page .mood-week-face { color: inherit; margin: 13px 0 9px; }
+.mood-page .mood-week-day { min-height: 145px; }
+.mood-page .mood-week-day.empty .mood-week-label { color: var(--text-2); }
+.mood-page .mood-week-summary { margin-top: 12px; }
+.mood-page .mood-section-head { flex-wrap: wrap; }
+.mood-week-chart { margin-top: 20px; min-width: 0; overflow: hidden; }
+.mood-week-chart > div { max-width: 100%; }
+.mood-chart-legend { display: flex; justify-content: flex-end; gap: 18px; color: var(--text-2); font-size: 12px; }
+.mood-chart-legend span:last-child { color: var(--brand-text); }
+.mood-week-empty { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; text-align: center; background: var(--surface-2); padding: 24px; margin-top: 14px; border-radius: 12px; color: var(--text-2); }
+.mood-week-empty strong { font-size: 14px; color: var(--text); }
+.mood-week-empty p { margin: 0; font-size: 12px; line-height: 1.65; }
+.mood-connections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.mood-connection { display: flex; flex-direction: column; align-items: start; min-width: 0; }
+.mood-connection h2 { display: flex; gap: 8px; align-items: center; font-size: 17px; margin: 0 0 15px; }
+.mood-connection > strong { font-size: 15px; line-height: 1.6; }
+.mood-connection p { font-size: 13px; line-height: 1.7; color: var(--text-2); overflow-wrap: anywhere; margin: 8px 0 14px; }
+.mood-connection > .btn { margin-top: auto; }
+.mood-portrait-summary { display: flex; gap: 12px; }
+.mood-portrait-summary img { width: 68px; height: 102px; object-fit: cover; border-radius: 8px; flex: none; }
+.mood-portrait-summary strong { font-size: 14px; }
+.mood-portrait-summary p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mood-connection p.mood-source-note { font-size: 11px; display: flex; gap: 5px; align-items: start; }
+@media (max-width: 1000px) {
+  .mood-page .mood-overview { grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr); }
+  .companion-conversation { padding: 24px; }
+  .mood-page .mood-week-days { min-width: 455px; }
+  .mood-page .mood-week-scroller { overflow-x: auto; padding-top: 10px; }
+}
+@media (max-width: 700px) {
+  .mood-companion { grid-template-columns: 1fr; }
+  .companion-stage { padding: 22px 18px; }
+  .companion-character { width: 195px; }
+  .companion-hello { max-width: 35ch; min-height: 0; }
+  .companion-conversation { padding: 22px 18px; }
+  .companion-conversation-head { align-items: start; flex-direction: column; gap: 6px; }
+  .mood-page .mood-overview { grid-template-columns: 1fr; }
+  .mood-connections { grid-template-columns: 1fr; gap: 25px; }
+  .mood-connection { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+  .mood-connection:last-child { border-bottom: 0; }
+  .mood-page .mood-energy-options { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion-sprite { animation: none; }
+  .mood-page * { transition-duration: 0s !important; }
+}

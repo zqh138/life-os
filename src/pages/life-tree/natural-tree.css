@@ -1,0 +1,88 @@
+/* Accepted natural tree; all controls remain scoped to Life OS's garden. */
+.garden-app .n-tree-stage { display: block; overflow-y: auto; background: #eef3e5; scrollbar-width: thin; scrollbar-color: #9eb492 transparent; }
+.n-tree-stage ::selection { background: #cbdcc0; color: #203f25; }
+.n-tree-stage button:focus-visible, .n-tree-stage summary:focus-visible { outline: 3px solid #355a39; outline-offset: 3px; }
+.n-tree-toolbar { position: relative; z-index: 3; padding: 12px 18px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.n-tree-toolbar > span { color: #52694b; font-size: 11px; }
+.n-tree-wind { display: inline-flex; gap: 5px; align-items: center; padding: 9px 10px; background: #fbfdf6; border-radius: 9px; font-size: 11px; color: #3c5c35; }
+.n-tree-viewport { position: relative; width: 100%; height: clamp(430px, calc(100dvh - 310px), 790px); }
+.n-tree-viewport canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.n-tree-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.n-tree-loading { position: absolute; top: 40%; left: 15%; right: 15%; color: #516b49; font-size: 13px; text-align: center; line-height: 1.8; }
+.n-tree-viewport[data-ready=true] > .n-tree-loading:not([role=alert]) { display: none; }
+.n-tree-label { position: absolute; pointer-events: auto; transform: translate(-50%,-50%); white-space: nowrap; background: #ffffffed; color: #355639; padding: 9px 14px; border-radius: 10px; font-size: 13px; box-shadow: 0 4px 14px #24412e14; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.n-tree-label img { pointer-events: none; user-select: none; }
+.n-tree-label:hover, .n-tree-label[data-selected=true] { background: #466e47; color: #fff; }
+.n-tree-label.action-label { width: 47px; height: 66px; padding: 0; background: none; box-shadow: none; overflow: visible; }
+.n-tree-label.action-label img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px #28442a3a); transition: transform .2s; }
+.n-tree-label.action-label:hover img, .n-tree-label.action-label[data-selected=true] img { transform: scale(1.18); }
+.n-tree-label.action-label::after { content: ''; position: absolute; left: 19px; top: 29px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: #416e37; }
+.n-tree-label.flower-label::after { background: #8b612d; top: 43px; }
+.n-tree-label.fruit-label { width: 44px; height: 44px; background: none; box-shadow: none; padding: 6px; overflow: visible; }
+.n-tree-label.fruit-label img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px #6b572434); }
+.n-tree-label.project-fruit img { filter: hue-rotate(330deg) saturate(1.2) drop-shadow(0 3px 3px #6b572434); }
+.n-tree-label.root-label { padding: 8px 11px; box-shadow: none; background: #f6f8ede8; color: #40573b; font-size: 12px; }
+.n-tree-label.root-label:hover, .n-tree-label.root-label[data-selected=true] { background: #466e47; color: #fff; }
+.n-tree-label.more-label { font-size: 11px; }
+.n-tree-label[hidden], .n-tree-leader[hidden] { display: none !important; }
+.n-tree-leader { position: absolute; height: 1px; background: #718861; transform-origin: left center; pointer-events: none; }
+.n-tree-hint { position: absolute; left: 14px; right: 14px; bottom: 9px; color: #455f3b; font-size: 11px; line-height: 1.6; text-align: center; pointer-events: none; padding: 5px; background: #eef3e5e8; border-radius: 7px; }
+.n-tree-controls { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 9px 12px; }
+.n-tree-controls button { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; padding: 9px 11px; background: #fbfdf7; border-radius: 9px; font-size: 12px; color: #3e603b; }
+.n-tree-controls button:hover, .n-tree-controls button[aria-pressed=true] { background: #dce8d4; }
+.n-tree-seed { margin: 0 auto; padding: 4px 18px; max-width: 390px; }
+.garden-app .n-tree-seed .garden-seed-card { padding: 11px 14px; box-shadow: none; border: none; background: #fffaf0; border-radius: 12px; }
+.garden-app .n-tree-seed .garden-seed-art { width: 24px; height: 32px; }
+.garden-app .n-tree-seed .garden-seed-copy strong { font-size: 12px; }
+.n-tree-root-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; padding: 10px 18px; }
+.n-tree-root-links button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; font-size: 11px; background: #f9fbf2; border-radius: 8px; color: #526a43; }
+.n-tree-root-links button:hover, .n-tree-root-links button[aria-pressed=true] { background: #d7e4cd; color: #264829; }
+.n-tree-root-links small { font-variant-numeric: tabular-nums; }
+.n-tree-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 18px; }
+.n-tree-directory { padding: 12px 18px 18px; color: #3d5835; background: #f6f9f0; font-size: 12px; border-top: 1px solid #dfe7d6; }
+.n-tree-directory summary { cursor: pointer; padding: 8px 0; }
+.n-tree-directory > p { color: #526849; line-height: 1.8; margin: 9px 0 16px; }
+.n-tree-directory section + section { margin-top: 18px; }
+.n-tree-directory button { display: inline-flex; align-items: flex-start; gap: 8px; text-align: left; line-height: 1.7; padding: 8px; border-radius: 7px; overflow-wrap: anywhere; }
+.n-tree-directory button svg { flex-shrink: 0; margin-top: 3px; }
+.n-tree-directory button:hover, .n-tree-directory button[aria-pressed=true] { background: #dfead6; }
+.n-directory-project { font-weight: 650; }
+.n-tree-directory ul { padding-left: 15px; }
+.n-directory-add { color: #3b7039; }
+.n-tree-empty { position: absolute; top: 22%; left: 12%; right: 12%; padding: 24px; text-align: center; background: #fdfef7f5; border-radius: 14px; z-index: 3; color: #355532; }
+.n-tree-empty > svg { display: inline; }
+.n-tree-empty h2 { font-size: 18px; margin: 10px 0; }
+.n-tree-empty p { font-size: 12px; line-height: 1.8; margin: 9px 0 16px; }
+.garden-app .n-tree-detail { margin: auto; padding: 26px; border: none; border-radius: 14px; background: #fbfcf7; color: #294b33; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; box-shadow: 0 20px 60px #18302140; }
+.n-tree-detail::backdrop { background: #18362366; }
+.n-tree-detail h2 { font-size: 20px; font-weight: 650; line-height: 1.5; margin: 10px 28px 16px 0; overflow-wrap: anywhere; }
+.n-tree-detail p { font-size: 13px; line-height: 1.9; margin: 12px 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; color: #4b6244; }
+.n-tree-detail .n-detail-source { font-size: 11px; color: #526b48; }
+.n-tree-close { position: absolute; top: 12px; right: 12px; padding: 8px; border-radius: 8px; }
+.n-detail-back { display: block; font-size: 12px; margin-top: 20px; padding: 9px 0; color: #3b713c; }
+.garden-app .n-leaf-title { text-align: left; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.garden-app .n-leaf-title:hover { color: #35783a; }
+.garden-app .n-leaf-title small { display: block; font-size: 11px; }
+.n-principles { margin-top: 8px; color: #49623d; font-size: 12px; line-height: 1.7; }
+.n-principles summary { cursor: pointer; padding: 5px 0; }
+.n-principles article { padding: 9px 0; }
+.n-principles strong { font-size: 12px; }
+.n-principles p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; margin-top: 4px; }
+@media (max-width: 1100px) { .n-tree-toolbar > span { display: none; } }
+@media (max-width: 640px) {
+  .n-tree-toolbar { padding: 10px 12px 0; gap: 6px; }
+  .n-tree-viewport { height: 128vw; min-height: 400px; max-height: 620px; }
+  .n-tree-label { max-width: 154px; padding: 8px 10px; font-size: 11px; }
+  .n-tree-label.action-label { width: 44px; height: 56px; display: flex; align-items: center; justify-content: center; }
+  .n-tree-label.action-label img { width: 34px; height: 48px; }
+  .n-tree-label.action-label::after { left: 18px; top: 25px; }
+  .n-tree-label.flower-label::after { top: 40px; }
+  .n-tree-label.fruit-label { padding: 9px; }
+  .n-tree-label.root-label { font-size: 10px; padding: 8px; }
+  .n-tree-controls button, .n-tree-root-links button { min-height: 44px; }
+  .n-tree-hint { font-size: 10px; left: 8px; right: 8px; }
+  .n-tree-footer { padding: 8px 14px; }
+  .garden-app .n-tree-footer .garden-tree-counts { gap: 9px; font-size: 10px; }
+  .n-tree-directory button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .n-tree-label img { transition: none !important; } }

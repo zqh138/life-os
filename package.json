@@ -1,0 +1,49 @@
+{
+  "name": "life-os",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "dev": "vite",
+    "server": "node --watch server/index.ts",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dgreenheck/ez-tree": "1.1.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/busboy": "^1.5.4",
+    "busboy": "^1.6.0",
+    "echarts": "^6.1.0",
+    "echarts-for-react": "^3.0.6",
+    "fflate": "^0.8.3",
+    "framer-motion": "^12.43.0",
+    "heic-decode": "^2.1.0",
+    "jpeg-js": "^0.4.4",
+    "lucide-react": "^1.48.0",
+    "mammoth": "^1.13.0",
+    "music-metadata": "^12.1.0",
+    "pdfjs-dist": "^6.4.299",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "recharts": "^3.10.1",
+    "three": "^0.180.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.6.1",
+    "oxlint": "^1.81.0",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  }
+}

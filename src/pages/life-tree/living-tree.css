@@ -1,0 +1,93 @@
+/* Independent raster scene graph: backdrop -> roots -> trunk -> project boughs -> action leaves. */
+.garden-app .living-scroll { background: #f0f3e5; }
+.garden-app .living-canvas { width: calc(max(620px, min(100cqw, 100cqh * .9)) * var(--zoom)); height: calc(max(689px, min(100cqh, 100cqw / .9)) * var(--zoom)); margin: auto; flex-shrink: 0; position: relative; isolation: isolate; overflow: hidden; }
+.living-canvas img { user-select: none; -webkit-user-drag: none; }
+.living-landscape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.living-trunk { position: absolute; width: 19%; height: 48%; left: 40.5%; top: 28%; pointer-events: none; z-index: 2; }
+.living-crown { position: absolute; left: 42%; top: 22%; width: 17%; z-index: 3; pointer-events: none; }
+.living-crown img { width: 100%; }
+.living-root-system { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.living-root-anchor { position: absolute; left: 50%; top: 74%; width: 100%; height: 100%; transform-origin: 0 0; pointer-events: none; }
+.living-root-sprite { position: absolute; left: 0; top: 0; width: 45%; height: 11.5%; transform-origin: 0 32%; pointer-events: auto; clip-path: polygon(0 22%, 25% 30%, 39% 25%, 52% 31%, 61% 56%, 75% 54%, 90% 69%, 100% 81%, 100% 99%, 75% 99%, 54% 99%, 34% 80%, 17% 98%, 0 49%); transition: transform 500ms ease, filter 180ms ease; }
+.living-root-sprite img { width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.living-root-sprite:hover, .living-root-sprite:focus-visible { filter: drop-shadow(0 0 5px #fff2b4); }
+.living-branch-anchor { position: absolute; aspect-ratio: 3; transform-origin: 0 0; z-index: 4; pointer-events: none; }
+.living-branch-grow, .living-bough-wind { position: absolute; width: 100%; height: 100%; transform-origin: 0 0; pointer-events: none; }
+.living-bough-wind { animation: living-wind 7s ease-in-out infinite; animation-delay: var(--delay); }
+.living-branch-grow.new { animation: living-grow 900ms cubic-bezier(.16,1,.3,1) both; }
+.living-bough-hit { position: absolute; top: -75%; left: 0; width: 100%; height: 100%; pointer-events: auto; clip-path: polygon(0 53%, 27% 29%, 49% 15%, 66% 0, 100% 0, 100% 35%, 70% 64%, 29% 83%, 0 100%); }
+.living-bough-art { width: 100%; height: 100%; pointer-events: none; transition: filter 160ms ease; }
+.living-bough-hit:hover img, .living-branch-anchor.selected .living-bough-art { filter: drop-shadow(0 0 4px #f5db82); }
+.living-branch-anchor.resting .living-bough-art { filter: saturate(.45); }
+.living-foliage { position: absolute; pointer-events: none; translate: -50% -50%; }
+.living-action-leaf { position: absolute; width: 15%; aspect-ratio: 2/3; pointer-events: auto; transform-origin: 50% 95%; z-index: 3; animation: living-leaf-wind 4.8s ease-in-out infinite; animation-delay: var(--delay); }
+.living-action-leaf img { width: 100%; height: 100%; object-fit: contain; transition: filter 160ms ease; }
+.living-action-leaf:hover img, .living-action-leaf:focus-visible img, .living-action-leaf.active img { filter: drop-shadow(0 0 5px #ffffa9); }
+.living-action-leaf.bloomed { aspect-ratio: 1; width: 18%; animation: living-bloom 650ms cubic-bezier(.16,1,.3,1) both; }
+.living-leaf-mark { position: absolute; left: 39%; top: 44%; display: grid; place-items: center; width: 19px; height: 19px; color: #fff; background: #355f2fe8; border: 1px solid #f2f2c7; border-radius: 50%; font-size: 10px; font-weight: 700; box-shadow: 0 1px 5px #233e3266; transform: rotate(calc(-1 * var(--leaf-angle))) scaleX(var(--side)); }
+.living-action-leaf.bloomed .living-leaf-mark { top: 75%; left: 35%; background: #8d6839; }
+.living-fruit { position: absolute; width: 18%; aspect-ratio: 1; pointer-events: auto; z-index: 4; transition: transform 180ms ease; }
+.living-fruit:hover { transform: translateY(-3px); }
+.living-fruit img { width: 100%; height: 100%; object-fit: contain; }
+.living-branch-label { position: absolute; display: flex; gap: 4px; transform: translateX(-50%); pointer-events: auto; z-index: 7; white-space: nowrap; }
+.living-branch-label > button:first-child { display: flex; align-items: center; gap: 5px; padding: 8px 11px; background: #fffff1ed; border: 1px solid #a8b795; border-radius: 20px; font-size: 12px; box-shadow: 0 3px 12px #39573120; max-width: 180px; }
+.living-branch-label > button:first-child[aria-pressed=true] { background: #3f7040; color: #fff; border-color: #fbffe7; }
+.living-branch-label span { max-width: 100px; overflow: hidden; text-overflow: ellipsis; }
+.living-branch-label small { font-size: 9px; opacity: .7; }
+.living-branch-label .living-add-leaf { display: grid; place-items: center; background: #fffff3; width: 33px; height: 33px; border: 1px solid #b6c3a5; border-radius: 50%; }
+.living-root-labels { position: absolute; left: 4%; right: 4%; top: 91%; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; z-index: 6; }
+.living-root-labels button { display: flex; align-items: center; gap: 5px; font-size: 10px; padding: 7px 10px; background: #fff8e6ec; border: 1px solid #d8c5a2; border-radius: 20px; color: #624522; }
+.living-root-labels small { opacity: .65; }
+.garden-app .living-stage .garden-seed-position { top: 80%; width: 250px; z-index: 6; }
+.garden-app .living-stage .garden-seed-card { padding: 12px; background: #fff9eaf2; }
+.living-motion-control { display: flex; align-items: center; gap: 5px; font-size: 11px; padding: 8px 10px !important; border-radius: 20px; background: #fffff0e8 !important; border: 1px solid #d5dfc4 !important; }
+.living-view-controls { position: absolute; right: 14px; bottom: 59px; display: flex; align-items: center; gap: 4px; padding: 5px; background: #fffef1ed; border: 1px solid #c9d5b8; border-radius: 22px; z-index: 8; box-shadow: 0 3px 12px #263b2522; }
+.living-view-controls button { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; }
+.living-view-controls button:hover { background: #e5eddc; }
+.living-view-controls button:disabled { opacity: .3; cursor: default; }
+.living-view-controls span { width: 38px; text-align: center; font-size: 10px; font-variant-numeric: tabular-nums; }
+.living-task-card { position: absolute; left: 18px; right: 18px; bottom: 61px; max-width: 340px; z-index: 10; background: #fffef5; border: 1px solid #bdcba9; padding: 19px; border-radius: 18px; box-shadow: 0 12px 45px #283d3730; animation: living-card 180ms ease-out; }
+.living-task-card h3 { font-size: 17px; padding-right: 18px; margin: 7px 0 9px; }
+.living-task-card small { color: #758366; font-size: 10px; }
+.living-task-card p { font-size: 12px; line-height: 1.7; margin-bottom: 12px; max-height: 100px; overflow: auto; color: #65745e; }
+.living-task-close { position: absolute; top: 10px; right: 10px; padding: 5px !important; }
+.living-open-branch { font-size: 11px !important; margin-top: 13px; color: #557646 !important; display: block; }
+.living-empty { position: absolute; left: 15%; right: 15%; top: 14%; text-align: center; z-index: 5; background: #fffef4ed; border: 1px solid #d5debf; border-radius: 20px; padding: 22px; }
+.living-empty h2 { font-size: 18px; margin: 10px 0 !important; }
+.living-empty p { font-size: 12px; margin-bottom: 15px !important; }
+.life-tree-root li[data-selected=true] { outline: 2px solid #b39a54; background: #fff8df; }
+.living-canvas[data-paused=true] .living-bough-wind, .living-canvas[data-paused=true] .living-action-leaf:not(.bloomed) { animation-play-state: paused; }
+.living-branch-anchor.resting .living-action-leaf { filter: saturate(.3); opacity: .65; }
+@media (min-width: 641px) and (max-width: 1100px) {
+  .garden-app .living-canvas { width: calc(max(380px, min(100cqw, 100cqh * .9)) * var(--zoom)); height: calc(max(422px, min(100cqh, 100cqw / .9)) * var(--zoom)); }
+  .garden-app .living-stage .garden-seed-position { width: 225px; max-width: none; top: 76%; }
+  .garden-app .living-stage .garden-seed-card { padding: 8px; }
+  .garden-app .living-stage .garden-seed-copy strong { font-size: 12px; }
+  .garden-app .living-stage .garden-seed-copy > span { font-size: 10px; }
+  .garden-app .living-stage .garden-seed-art { width: 22px; height: 30px; }
+  .living-root-labels { top: 94%; }
+  .living-root-labels button { padding: 5px 7px; }
+}
+@keyframes living-wind { 0%,100% { transform: rotate(-.45deg); } 50% { transform: rotate(.6deg); } }
+@keyframes living-leaf-wind { 0%,100% { transform: rotate(var(--leaf-angle)); } 50% { transform: rotate(calc(var(--leaf-angle) + 5deg)); } }
+@keyframes living-grow { from { transform: scale(.04); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+@keyframes living-bloom { from { transform: scale(.3); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+@keyframes living-card { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .garden-app .living-canvas { width: calc(max(380px, min(100cqw, 100cqh * .9)) * var(--zoom)); height: calc(max(422px, min(100cqh, 100cqw / .9)) * var(--zoom)); }
+  .living-stage .garden-stage-toolbar { left: 10px; right: 10px; top: 10px; }
+  .living-task-card { max-width: none; }
+  .garden-app .living-stage .garden-seed-position { width: 225px; max-width: none; top: 76%; }
+  .garden-app .living-stage .garden-seed-card { padding: 8px; }
+  .garden-app .living-stage .garden-seed-copy > span { font-size: 10px; }
+  .garden-app .living-stage .garden-seed-copy strong { font-size: 12px; }
+  .garden-app .living-stage .garden-seed-art { width: 22px; height: 30px; }
+  .living-action-leaf { min-width: 36px; }
+  .living-action-leaf.bloomed { min-width: 36px; }
+  .living-branch-label > button:first-child { max-width: 124px; padding: 7px 9px; font-size: 10px; }
+  .living-branch-label span { max-width: 66px; }
+  .living-branch-label .living-add-leaf { width: 32px; height: 32px; }
+  .living-root-labels { top: 94%; gap: 3px; }
+  .living-root-labels button { padding: 5px 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .living-canvas *, .living-task-card { animation: none !important; transition: none !important; } .living-action-leaf { transform: rotate(var(--leaf-angle)); } }
